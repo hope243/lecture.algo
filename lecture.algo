@@ -1,0 +1,37 @@
+ALGORITHM lecture_de_phrase
+
+Variables :
+   car : caractère
+   longueur, nbMots, nbVoyelles : entier
+   precedent : caractère
+
+Début
+   longueur ← 0
+   nbMots ← 1         // on commence à 1 car il y a au moins un mot
+   nbVoyelles ← 0
+   precedent ← ' '     // pour détecter les mots correctement
+
+   Lire car
+
+   Tant que car ≠ '.'
+      longueur ← longueur + 1
+
+      // Vérifier si c'est une voyelle
+      Si car ∈ { 'a','e','i','o','u','y','A','E','I','O','U','Y' } Alors
+         nbVoyelles ← nbVoyelles + 1
+      FinSi
+
+      // Vérifier si un mot est terminé
+      Si car = ' ' ET precedent ≠ ' ' Alors
+         nbMots ← nbMots + 1
+      FinSi
+
+      precedent ← car
+      Lire car
+   FinTantQue
+
+   // Afficher les résultats
+   Écrire "Longueur de la phrase = ", longueur
+   Écrire "Nombre de mots = ", nbMots
+   Écrire "Nombre de voyelles = ", nbVoyelles
+Fin
